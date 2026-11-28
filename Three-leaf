@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>세잎 - 당신의 행복을 위한 옷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAFAF8;--sub:#E6D5BE;--acc:#ACED4F;--acc-d:#4d7a12;--card:#FFFFFF;--tx:#37352f;--mu:#6b675d;--ln:#d8cfbf;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#24221d;--sub:#4a4235;--card:#2f2c26;--tx:#efece4;--mu:#b9b3a6;--ln:#4d483e;--acc-d:#ACED4F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#24221d;--sub:#4a4235;--card:#2f2c26;--tx:#efece4;--mu:#b9b3a6;--ln:#4d483e;--acc-d:#ACED4F;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.7}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:clamp(1.5rem,4vw,2rem)}h3{font-size:1.1rem}
+p{margin:0 0 .8em}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.alt{background:var(--sub)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:22px}
+.lead{color:var(--mu)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc-d);outline-offset:2px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 28px;background:var(--acc);color:#2b3a0c;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(.95)}
+.btn.soft{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:960px;margin:0 auto;padding:0 20px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.25rem;color:#ACED4F;text-decoration:none}
+nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0}
+nav a{display:block;padding:8px 12px;border-radius:999px;color:var(--tx);text-decoration:none;font-size:.95rem}
+nav a:hover{background:var(--sub)}
+#menuBtn{display:none;background:none;border:1px solid var(--ln);border-radius:12px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
+main{padding-top:calc(64px + env(safe-area-inset-top,0px))}
+.hero{padding-top:48px;display:grid;gap:32px;grid-template-columns:1.1fr .9fr;align-items:center}
+.clover{width:56px;height:56px;margin-bottom:12px}
+.slides{position:relative;border-radius:24px;overflow:hidden;background:var(--sub);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.slides b{display:block;font-size:1.2rem}.slides span{color:var(--mu);font-size:.95rem}
+.sb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:1.2rem}
+.sb.l{left:10px}.sb.r{right:10px}
+.cnt{position:absolute;bottom:10px;right:16px;font-size:.9rem;color:var(--mu)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.quick a{text-align:center;text-decoration:none;color:var(--tx);padding:16px 8px;border-radius:16px;background:var(--card);border:1px solid var(--ln)}
+.quick a:hover{border-color:var(--acc-d)}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid var(--ln);background:var(--card);cursor:pointer}
+.opt input:checked+span{background:var(--acc);border-color:var(--acc-d);color:#2b3a0c;font-weight:700}
+.opt input:focus-visible+span{outline:3px solid var(--acc-d);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.f{display:block;font-size:.95rem;color:var(--mu)}
+.in{width:100%;margin-top:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg)}
+textarea.in{min-height:96px;resize:vertical}
+.note{font-size:.92rem;color:var(--mu)}
+.msg{min-height:1.6em;margin-top:10px;font-weight:700;color:var(--acc-d)}
+.kind{margin:8px 0 14px}
+.kind b{display:block;margin-bottom:2px}
+#design{margin-top:22px}
+.photo{border:2px dashed var(--ln);border-radius:16px;padding:18px;text-align:center;color:var(--mu)}
+.steps{list-style:none;display:flex;margin:20px 0 6px;padding:0}
+.steps li{flex:1;text-align:center;position:relative;font-size:.9rem;color:var(--mu)}
+.steps li::before{content:"";display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 6px;background:var(--bg);border:2px solid var(--ln);position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:10px;left:-50%;width:100%;height:3px;background:var(--ln)}
+.steps li:first-child::after{display:none}
+.steps li.done::before{background:var(--acc);border-color:var(--acc-d)}
+.steps li.done::after{background:var(--acc-d)}
+.steps li.now{color:var(--tx);font-weight:700}
+.steps li.now::before{box-shadow:0 0 0 5px rgba(172,237,79,.5)}
+.prow{display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-top:14px}
+.ph{background:var(--sub);border-radius:14px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--mu);text-align:center;padding:10px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .h{font-size:.85rem;color:var(--mu)}
+.cal button{border:0;background:transparent;border-radius:10px;min-height:44px;cursor:pointer;position:relative}
+.cal button:hover{background:var(--sub)}
+.cal .e1{background:var(--acc);color:#2b3a0c;font-weight:700}
+.cal .e2{background:#f2c46d;color:#3a2a05;font-weight:700}
+.cal .e3{background:#8fb6e8;color:#0d2542;font-weight:700}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;margin-top:12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px}
+details{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--mu)}
+footer{padding:36px 0;text-align:center;color:var(--mu)}
+@media (max-width:760px){
+#menuBtn{display:block}
+nav{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0;background:var(--bg);border-bottom:1px solid var(--ln);display:none;padding:8px 20px 16px}
+nav.open{display:block}
+nav ul{flex-direction:column}nav a{padding:14px 12px}
+.hero{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr}.grid2,.prow{grid-template-columns:1fr}
+.steps li{font-size:.78rem}
+section{padding:40px 0}
+}
+.ph.pic{padding:0;overflow:hidden;min-height:0;aspect-ratio:4/3}.ph.pic svg{width:100%;height:100%;display:block}
+.slides{padding:0}.slides .art{position:absolute;inset:0}.slides .art svg{width:100%;height:100%;display:block}.slides .sb{z-index:2}.slides .cap{position:absolute;left:0;right:0;bottom:0;z-index:1;text-align:left;padding:28px 70px 12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff}.slides .cap b{font-size:1rem}.slides .cap span{color:#fff;opacity:.85}.slides .cnt{z-index:2;color:#fff}
+.fn{display:none}.fn.on{display:block}body.fnopen .mainv{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="logo" href="#top" aria-label="세잎 처음으로"><svg width="34" height="34" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#ACED4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="lf" d="M28 30C16 22 14 10 22 8C26 7 28 10 28 13C28 10 30 7 34 8C42 10 40 22 28 30Z"/><path d="M28 30C16 22 14 10 22 8C26 7 28 10 28 13C28 10 30 7 34 8C42 10 40 22 28 30Z" transform="rotate(120 28 30)"/><path d="M28 30C16 22 14 10 22 8C26 7 28 10 28 13C28 10 30 7 34 8C42 10 40 22 28 30Z" transform="rotate(240 28 30)"/><path d="M28 32C28 40 27 46 23 52"/></g></svg>세잎</a>
+<button id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+<nav id="nav" aria-label="주요 메뉴"><ul>
+<li><a href="#size">사이즈</a></li><li><a href="#order">의뢰서</a></li><li><a href="#progress">진행사항</a></li><li><a href="#schedule">일정</a></li><li><a href="#faq">자주 묻는 질문</a></li>
+</ul></nav>
+</div>
+</header>
+
+<main id="top">
+<div class="wrap hero mainv">
+<div>
+<svg class="clover" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#ACED4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 30C16 22 14 10 22 8C26 7 28 10 28 13C28 10 30 7 34 8C42 10 40 22 28 30Z"/><path d="M28 30C16 22 14 10 22 8C26 7 28 10 28 13C28 10 30 7 34 8C42 10 40 22 28 30Z" transform="rotate(120 28 30)"/><path d="M28 30C16 22 14 10 22 8C26 7 28 10 28 13C28 10 30 7 34 8C42 10 40 22 28 30Z" transform="rotate(240 28 30)"/><path d="M28 32C28 40 27 46 23 52"/></g></svg>
+<h1>당신의 행복을 위한 옷</h1>
+<p class="lead">사람들의 행복을 생각하고 행복을 주는 옷을 디자인합니다.</p>
+<a class="btn" href="#size" style="color:#FFFFFF">의뢰 시작하기</a>
+</div>
+<div class="slides" role="group" aria-label="예시 사진">
+<button class="sb l" id="prev" aria-label="이전 사진">‹</button>
+<div class="art" id="art"></div><div class="cap"><b id="sTitle"></b><span>예시 그림이에요</span></div>
+<button class="sb r" id="next" aria-label="다음 사진">›</button>
+<div class="cnt" id="sCnt"></div>
+</div>
+</div>
+<div class="wrap">
+<div class="quick mainv">
+<a href="#size"><b>사이즈 작성</b></a><a href="#order"><b>의뢰서 작성</b></a><a href="#progress"><b>진행사항</b></a><a href="#schedule"><b>일정 확인</b></a>
+</div>
+</div>
+
+<section id="size" class="fn"><div class="wrap">
+<p><a class="btn soft" href="#top">← 메인으로</a></p>
+<h2>사이즈를 작성해 주세요</h2>
+<p class="lead">직접 작성하셔도 되고, 매장에 방문해 재셔도 돼요.</p>
+<div class="card">
+<div class="opts" role="radiogroup" aria-label="사이즈 작성 방법">
+<label class="opt"><input type="radio" name="sm" value="self" data-k="sizeMode" checked><span>직접 작성</span></label>
+<label class="opt"><input type="radio" name="sm" value="visit" data-k="sizeMode"><span>매장 방문</span></label>
+</div>
+<div id="sizeFields">
+<div class="grid2">
+<label class="f">키 (cm)<input class="in" type="number" inputmode="decimal" data-k="h"></label>
+<label class="f">허리둘레 (cm)<input class="in" type="number" inputmode="decimal" data-k="w"></label>
+<label class="f">어깨 (cm)<input class="in" type="number" inputmode="decimal" data-k="s"></label>
+<label class="f">팔길이 (cm)<input class="in" type="number" inputmode="decimal" data-k="a"></label>
+<label class="f">다리길이 (cm)<input class="in" type="number" inputmode="decimal" data-k="l"></label>
+</div>
+<label class="f" style="margin-top:14px">요청사항<textarea class="in" data-k="req" placeholder="예) 한쪽 다리가 짧아 바지 길이를 다르게 하고 싶어요"></textarea></label>
+</div>
+<p class="note" id="visitNote" hidden>매장 방문을 고르셨어요. 방문해서 함께 재 드릴게요.</p>
+<p class="note">쓰신 내용은 이 기기에 자동으로 저장돼요.</p>
+<a class="btn" href="#order">다음: 의뢰서 작성</a>
+</div>
+</div></section>
+
+<section id="order" class="alt fn"><div class="wrap">
+<p><a class="btn soft" href="#top">← 메인으로</a></p>
+<h2>원하는 옷의 종류를 골라 주세요</h2>
+<div class="card">
+<h3>상의</h3>
+<div class="opts"><label class="opt"><input type="radio" name="k" value="티셔츠" data-k="kind"><span>티셔츠</span></label><label class="opt"><input type="radio" name="k" value="셔츠" data-k="kind"><span>셔츠</span></label><label class="opt"><input type="radio" name="k" value="블라우스" data-k="kind"><span>블라우스</span></label><label class="opt"><input type="radio" name="k" value="니트" data-k="kind"><span>니트</span></label></div>
+<h3>하의</h3>
+<div class="opts"><label class="opt"><input type="radio" name="k" value="면바지" data-k="kind"><span>면바지</span></label><label class="opt"><input type="radio" name="k" value="청바지" data-k="kind"><span>청바지</span></label><label class="opt"><input type="radio" name="k" value="슬랙스" data-k="kind"><span>슬랙스</span></label><label class="opt"><input type="radio" name="k" value="레깅스" data-k="kind"><span>레깅스</span></label></div>
+<h3>한 벌</h3>
+<div class="opts"><label class="opt"><input type="radio" name="k" value="원피스" data-k="kind"><span>원피스</span></label><label class="opt"><input type="radio" name="k" value="드레스" data-k="kind"><span>드레스</span></label></div>
+<label class="f">기타 (직접 쓰기)<input class="in" type="text" data-k="etc" placeholder="찾으시는 옷이 목록에 없다면 적어 주세요"></label>
+<p style="margin-top:18px"><button class="btn" id="openDesign" type="button">의상 디자인 작성하기</button></p>
+
+<div id="design" hidden>
+<h2>원하는 의상 디자인을 말해 주세요</h2>
+<div class="opts" role="radiogroup" aria-label="디자인 방법">
+<label class="opt"><input type="radio" name="dm" value="none" data-k="dMode" checked><span>아직 생각해 둔 게 없어요</span></label>
+<label class="opt"><input type="radio" name="dm" value="have" data-k="dMode"><span>원하는 디자인이 있어요</span></label>
+</div>
+<p class="note" id="dHint"></p>
+<label class="f">디자인 설명<textarea class="in" data-k="dText" placeholder="원하는 느낌, 색, 소재를 편하게 적어 주세요"></textarea></label>
+<div class="photo" style="margin-top:12px">＋ 사진 첨부<br><span class="note">체험판이라 사진은 올라가지 않아요</span></div>
+<p style="margin-top:16px"><button class="btn" id="saveOrder" type="button">의뢰서 저장하기</button></p>
+<div class="msg" id="saveMsg" role="status"></div>
+</div>
+</div>
+</div></section>
+
+<section id="progress" class="fn"><div class="wrap">
+<p><a class="btn soft" href="#top">← 메인으로</a></p>
+<h2>진행사항</h2>
+<div class="card">
+<div class="kind"><b>의뢰서 요약</b><span id="sum">아직 고른 옷이 없어요. 의뢰서에서 옷 종류를 골라 주세요.</span></div>
+<ol class="steps" id="steps"></ol>
+<p class="note">아래는 예시 데이터예요.</p>
+<div class="prow">
+<div class="ph pic"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="진행 사진 예시 그림"><rect width="400" height="300" fill="#f2e8da"/><rect y="236" width="400" height="64" fill="#e2cfb4"/><rect x="192" y="40" width="16" height="16" rx="6" fill="#d9c7a8"/><rect x="197" y="182" width="6" height="60" fill="#8a7a63"/><ellipse cx="200" cy="244" rx="38" ry="8" fill="#8a7a63"/><path d="M165 62q35-10 70 0q12 40 6 70q-4 30 4 50h-90q8-20 4-50q-6-30 6-70z" fill="#f7f0e3" stroke="#d6c6aa" stroke-width="2"/><path d="M200 58V182" stroke="#d6c6aa" stroke-width="2"/><path d="M200 62q30-6 36 2q10 40 4 68l-40-4z" fill="#cfe9a3"/><g fill="#e5198a"><circle cx="214" cy="80" r="2.5"/><circle cx="226" cy="106" r="2.5"/><circle cx="212" cy="124" r="2.5"/></g><path d="M166 126q34 14 68 0" stroke="#f2c46d" stroke-width="6" fill="none"/><path d="M166 126q34 14 68 0" stroke="#7a5a12" stroke-width="6" fill="none" stroke-dasharray="1 7" opacity=".5"/><path d="M40 252l70-8l10 30l-70 8z" fill="#fffaf0" stroke="#d6c6aa"/><rect x="300" y="248" width="28" height="30" rx="4" fill="#ACED4F"/><rect x="296" y="244" width="36" height="6" rx="3" fill="#8a7a63"/><rect x="296" y="276" width="36" height="6" rx="3" fill="#8a7a63"/></svg></div>
+<div><h3>1차 확인 중</h3><p class="lead">기본 패턴을 만들고 첫 번째 가봉을 준비하고 있어요. 수정사항이 있으시다면 말씀해주세요.</p><h3>요청사항</h3><p class="lead" id="reqShow">작성하신 요청사항이 여기에 보여요.</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="schedule" class="alt fn"><div class="wrap">
+<p><a class="btn soft" href="#top">← 메인으로</a></p>
+<h2>일정</h2>
+<p class="lead">제작은 보통 4~6주 걸려요. 디자인이 복잡하거나 귀한 소재를 쓰면 1~2주 더 걸릴 수 있어요. 일정은 주문이 들어오면 그에 맞게 바뀌어요.</p>
+<div class="card">
+<div class="calh"><button id="cp" aria-label="이전 달">‹</button><b id="cm"></b><button id="cn" aria-label="다음 달">›</button></div>
+<div class="cal" id="cal"></div>
+<div class="leg"><span><i style="background:#ACED4F"></i>진행 날짜</span><span><i style="background:#f2c46d"></i>예상 마감일</span><span><i style="background:#8fb6e8"></i>배송일</span></div>
+<p class="msg" id="calMsg" role="status">예시 주문이에요. 날짜를 누르면 설명이 나와요.</p>
+</div>
+</div></section>
+
+<section id="faq" class="mainv"><div class="wrap">
+<h2>자주 묻는 질문</h2>
+<details><summary>입었을 때 편안한가요?</summary><p>네, 편안함이 가장 중요해요. 사이즈와 요청사항을 바탕으로 몸에 맞춰 만들고, 입어 보시며 불편한 곳을 고쳐 드려요.</p></details>
+<details><summary>몸에 맞지 않아 불편했는데, 제 몸에 맞게 만들 수 있나요?</summary><p>그럼요. 한쪽 다리가 짧거나 팔길이가 다른 경우처럼 사이즈 작성과 요청사항에 적어 주시면 그대로 반영해요.</p></details>
+<details><summary>가격은 어떻게 정해지나요?</summary><p>재료비가 약 70%, 인건비와 제작비가 약 30%예요. 옷 종류와 디자인에 따라 달라져요.</p></details>
+<details><summary>다른 사람들과 다를 바 없는 평범한 디자인도 되나요?</summary><p>물론이에요. 일상에서 자연스럽게 입을 수 있는 옷으로 만들어 드려요. 생각해 둔 디자인이 없으면 느낌만 알려 주세요.</p></details>
+<details><summary>제작은 얼마나 걸리나요?</summary><p>보통 4~6주 걸려요. 디자인이 복잡하거나 귀한 소재를 쓰면 1~2주 더 걸릴 수 있어요.</p></details>
+<details><summary>의뢰서는 얼마나 걸려 쓰나요?</summary><p>5분이면 충분해요. 선택하는 칸이 대부분이라 어렵지 않아요.</p></details>
+<details><summary>중간에 나가도 괜찮나요?</summary><p>괜찮아요. 쓰신 내용은 저장되어서 다시 들어오시면 이어서 쓰실 수 있어요.</p></details>
+</div></section>
+
+<section class="alt mainv"><div class="wrap">
+<h2>궁금한 점이 있으세요?</h2>
+<div class="card">
+<div class="grid2">
+<label class="f">이름<input class="in" id="cName" type="text"></label>
+<label class="f">연락처<input class="in" id="cTel" type="tel"></label>
+</div>
+<label class="f" style="margin-top:14px">문의 내용<textarea class="in" id="cMsg"></textarea></label>
+<p style="margin-top:16px"><button class="btn" id="cSend" type="button">문의 보내기</button></p>
+<div class="msg" id="cOut" role="status"></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p class="note">@_shamrock</p><a href="#top">맨 위로 가기</a></div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var KEY='sepip-demo',S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+// 메뉴
+var mb=$('#menuBtn'),nav=$('#nav');
+mb.onclick=function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+var FN=['size','order','progress','schedule'];
+function go(id){
+ var isFn=FN.indexOf(id)>-1;
+ $$('.fn').forEach(function(s){s.classList.toggle('on',s.id===id)});
+ document.body.classList.toggle('fnopen',isFn);
+ nav.classList.remove('open');mb.setAttribute('aria-expanded',false);
+ var t=isFn?null:document.getElementById(id);
+ if(isFn||id==='top'||!t)window.scrollTo(0,0);else t.scrollIntoView();
+}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();var id=a.getAttribute('href').slice(1)||'top';if(location.hash.slice(1)===id)go(id);else location.hash=id});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1)||'top')});
+if(location.hash.length>1)go(location.hash.slice(1));
+// 예시 사진 넘기기
+var sl=['체크 셋업 화보','크림 케이프 화보','핑크 트위드 화보','화이트 블라우스 화보'],si=0;
+var A=['<defs><pattern id="pl" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e5c682"/><path d="M0 6H12M6 0V12" stroke="#a8743a" stroke-width="2" opacity=".55"/></pattern></defs><rect width="400" height="300" fill="#f4dccb"/><g fill="#ee8f7a"><rect x="30" y="40" width="50" height="24" rx="8"/><rect x="100" y="40" width="50" height="24" rx="8"/><rect x="250" y="40" width="50" height="24" rx="8"/><rect x="320" y="40" width="50" height="24" rx="8"/></g><rect y="255" width="400" height="45" fill="#e9c4ad"/><ellipse cx="200" cy="72" rx="42" ry="9" fill="#f4efe3"/><path d="M176 70a24 20 0 0 1 48 0z" fill="#f4efe3"/><circle cx="200" cy="88" r="15" fill="#f1c9a5"/><path d="M185 88q-4 14 2 28" stroke="#3a2a22" stroke-width="5" fill="none"/><path d="M180 108h40l6 50H174z" fill="url(#pl)"/><path d="M174 158h52l26 100H148z" fill="url(#pl)"/><path d="M200 160v98" stroke="#a8743a" opacity=".5"/><rect x="146" y="256" width="40" height="10" rx="5" fill="#2f2a26"/><rect x="214" y="256" width="40" height="10" rx="5" fill="#2f2a26"/>','<rect width="400" height="300" fill="#d8c6b8"/><ellipse cx="110" cy="90" rx="150" ry="90" fill="#e8d9cc" opacity=".6"/><circle cx="200" cy="54" r="9" fill="#2a2220"/><circle cx="200" cy="76" r="16" fill="#f3d3c0"/><path d="M150 232H250L262 292H138Z" fill="#e3d6c2"/><path d="M200 98C170 100 140 130 118 222H282C260 130 230 100 200 98Z" fill="#efe6d6"/><path d="M118 226H282" stroke="#efe6d6" stroke-width="12" stroke-dasharray="2 5"/><path d="M182 98q18 14 36 0" stroke="#cfc0a8" stroke-width="3" fill="none"/><rect x="192" y="104" width="16" height="6" rx="2" fill="#b9ab94"/><circle cx="114" cy="214" r="7" fill="#f3d3c0"/><circle cx="286" cy="214" r="7" fill="#f3d3c0"/>','<rect width="400" height="300" fill="#f6e7ec"/><rect y="268" width="400" height="32" fill="#efdde3"/><g fill="#fbf4ea"><circle cx="300" cy="150" r="22"/><circle cx="318" cy="190" r="24"/><circle cx="296" cy="225" r="22"/><circle cx="325" cy="245" r="18"/></g><path d="M178 84a22 26 0 0 1 44 0v36h-44z" fill="#1f1a1d"/><circle cx="200" cy="90" r="15" fill="#f3d0bd"/><path d="M172 118h56l12 52h-80z" fill="#f2a9c3"/><path d="M192 118h16l-8 28z" fill="#fff6e8"/><path d="M164 170h72l8 28h-88z" fill="#f08cb7"/><path d="M180 198l-6 52M220 198l6 52" stroke="#f3d0bd" stroke-width="12" stroke-linecap="round"/><path d="M166 250h18l-4 14h-20zM216 250h18l6 14h-20z" fill="#e5198a"/>','<rect width="400" height="300" fill="#dcebf3"/><path d="M0 150Q80 70 170 110T400 90V190H0z" fill="#9aa67a"/><rect y="180" width="400" height="60" fill="#86aec9"/><rect y="240" width="400" height="60" fill="#2e2b2a" opacity=".14"/><circle cx="200" cy="56" r="8" fill="#e8c999"/><circle cx="200" cy="72" r="15" fill="#efc9ae"/><path d="M168 104q32-10 64 0l14 70-14 4-8-24-10 30h-28l-10-30-8 24-14-4z" fill="#fbfaf6"/><path d="M172 150h56l24 150H148z" fill="#f2cfcf"/>'];
+function showS(){$('#art').innerHTML='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+sl[si]+' 예시 그림">'+A[si]+'</svg>';$('#sTitle').textContent=sl[si];$('#sCnt').textContent=(si+1)+'/'+sl.length}
+$('#prev').onclick=function(){si=(si+sl.length-1)%sl.length;showS()};
+$('#next').onclick=function(){si=(si+1)%sl.length;showS()};showS();
+// 입력 저장
+function refresh(){
+ var visit=S.sizeMode==='visit';$('#sizeFields').hidden=visit;$('#visitNote').hidden=!visit;
+ var k=S.kind||S.etc;
+ $('#sum').textContent=k?('원하는 옷: '+k+(S.sizeMode==='visit'?' / 사이즈: 매장 방문':' / 사이즈: 직접 작성')):'아직 고른 옷이 없어요. 의뢰서에서 옷 종류를 골라 주세요.';
+ $('#reqShow').textContent=S.req||'작성하신 요청사항이 여기에 보여요.';
+ $('#dHint').textContent=S.dMode==='have'?'생각해 두신 디자인을 설명하고 사진을 붙여 주세요.':'원하는 느낌만 적어 주세요. 디자인은 저희가 맡을게요.';
+}
+$$('[data-k]').forEach(function(el){
+ var k=el.dataset.k;
+ if(S[k]!==undefined){if(el.type==='radio')el.checked=(S[k]===el.value);else el.value=S[k]}
+ var h=function(){if(el.type==='radio'&&!el.checked)return;S[k]=el.value;save();refresh()};
+ el.addEventListener('input',h);el.addEventListener('change',h);
+});
+refresh();
+// 의상 디자인은 의뢰서 안에서만 열림
+$('#openDesign').onclick=function(){var d=$('#design');d.hidden=false;d.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#saveOrder').onclick=function(){save();$('#saveMsg').textContent='의뢰서를 저장했어요. 나중에 다시 들어와도 이어서 쓸 수 있어요.'};
+// 진행 막대
+var st=['의뢰서','1차','2차','완성','배송'],now=1;
+$('#steps').innerHTML=st.map(function(t,i){return '<li class="'+(i<now?'done':i===now?'done now':'')+'">'+t+'</li>'}).join('');
+// 달력 (예시 주문)
+var EV={'2026-12-01':[1,'진행 시작: 의뢰서 확인을 마치고 제작을 시작해요.'],'2026-12-15':[1,'1차 확인: 기본 패턴으로 첫 가봉을 해요.'],'2026-12-29':[1,'2차 확인: 수정한 옷을 다시 확인해요.'],'2027-01-12':[2,'예상 마감일: 옷이 완성되는 날이에요.'],'2027-01-15':[3,'배송일: 완성된 옷을 보내 드려요.']};
+var cy=2026,cmo=11;
+function p2(n){return n<10?'0'+n:''+n}
+function cal(){
+ $('#cm').textContent=cy+'년 '+(cmo+1)+'월';
+ var h='';['일','월','화','수','목','금','토'].forEach(function(d){h+='<div class="h">'+d+'</div>'});
+ var f=new Date(cy,cmo,1).getDay(),n=new Date(cy,cmo+1,0).getDate(),i;
+ for(i=0;i<f;i++)h+='<div></div>';
+ for(i=1;i<=n;i++){var k=cy+'-'+p2(cmo+1)+'-'+p2(i),e=EV[k];h+='<button type="button" data-d="'+k+'" class="'+(e?'e'+e[0]:'')+'">'+i+'</button>'}
+ $('#cal').innerHTML=h;
+}
+$('#cal').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var e=EV[b.dataset.d];$('#calMsg').textContent=e?e[1]:'이 날은 예정된 일정이 없어요.'};
+$('#cp').onclick=function(){cmo--;if(cmo<0){cmo=11;cy--}cal()};
+$('#cn').onclick=function(){cmo++;if(cmo>11){cmo=0;cy++}cal()};cal();
+// 문의 양식
+$('#cSend').onclick=function(){$('#cOut').textContent='체험판이라 전송되지 않아요'};
+})();
+</script>
+</body>
+</html>
